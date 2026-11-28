@@ -1,0 +1,168 @@
+{
+  "project": "Bard Guard \u2014 Big Run, fresh from Step 1",
+  "creator": "Kevin Neely, Hive Pulse Interactive, Caldwell, ID",
+  "date": "2026-11-19",
+  "model": {
+    "base_power_per_box_units": 2.0,
+    "drift_rad": "Uniform(0, 0.5) per box per cycle",
+    "guard_clamp_rad": 0.05,
+    "guard_overhead_units_per_box_wall": 0.2,
+    "guard_overhead_note": "10% of baseline, dumb guard ~2 transistors, per Addendum",
+    "units": "normalized sim units, NOT real watts. Real watts only on F1 FPGA Step 3.",
+    "cycles_per_repeat": 200,
+    "repeats_per_n": 10,
+    "seed_base": 20261119
+  },
+  "results": {
+    "1000": {
+      "baseline": {
+        "mean_power_per_box": 1.9588549063235388,
+        "std_across_repeats": 8.354640818507549e-05,
+        "min_repeat": 1.9586729895268837,
+        "max_repeat": 1.9589550939375329,
+        "ci95_half_width": 5.1782600277430674e-05,
+        "total_power_all_boxes_mean": 1958.8549063235387
+      },
+      "checkerboard_no_guard": {
+        "mean_power_per_box": 0.04114509367646148,
+        "std_across_repeats": 8.354640818505408e-05,
+        "min_repeat": 0.041044906062466996,
+        "max_repeat": 0.041327010473115974,
+        "ci95_half_width": 5.1782600277417406e-05,
+        "total_power_all_boxes_mean": 41.14509367646148
+      },
+      "checkerboard_guard_wall": {
+        "mean_power_per_box": 0.20116624043475545,
+        "std_across_repeats": 6.740476560801932e-07,
+        "min_repeat": 0.20116528172693823,
+        "max_repeat": 0.20116740713268513,
+        "ci95_half_width": 4.177790655634057e-07,
+        "total_power_all_boxes_mean": 201.16624043475545
+      },
+      "checkerboard_guard_net": {
+        "mean_power_per_box": 0.0011662404347554422,
+        "std_across_repeats": 6.740476560800236e-07,
+        "min_repeat": 0.0011652817269382112,
+        "max_repeat": 0.0011674071326851225,
+        "ci95_half_width": 4.1777906556330065e-07,
+        "total_power_all_boxes_mean": 1.1662404347554423
+      },
+      "improvement_guard_wall_pct": 89.73041649050401,
+      "improvement_guard_net_pct": 99.94046315370319,
+      "improvement_no_guard_pct": 97.89953336800814
+    },
+    "10000": {
+      "baseline": {
+        "mean_power_per_box": 1.958831230085434,
+        "std_across_repeats": 1.9041048991440177e-05,
+        "min_repeat": 1.958800373496324,
+        "max_repeat": 1.958854942176061,
+        "ci95_half_width": 1.1801764434953371e-05,
+        "total_power_all_boxes_mean": 19588.31230085434
+      },
+      "checkerboard_no_guard": {
+        "mean_power_per_box": 0.041168769914566035,
+        "std_across_repeats": 1.9041048991486238e-05,
+        "min_repeat": 0.04114505782393906,
+        "max_repeat": 0.04119962650367628,
+        "ci95_half_width": 1.1801764434981921e-05,
+        "total_power_all_boxes_mean": 411.68769914566036
+      },
+      "checkerboard_guard_wall": {
+        "mean_power_per_box": 0.20116649987765606,
+        "std_across_repeats": 2.3704706309930033e-07,
+        "min_repeat": 0.2011661937115894,
+        "max_repeat": 0.20116690071153065,
+        "ci95_half_width": 1.4692329188129855e-07,
+        "total_power_all_boxes_mean": 2011.6649987765607
+      },
+      "checkerboard_guard_net": {
+        "mean_power_per_box": 0.0011664998776560718,
+        "std_across_repeats": 2.3704706310141825e-07,
+        "min_repeat": 0.0011661937115893944,
+        "max_repeat": 0.0011669007115306372,
+        "ci95_half_width": 1.4692329188261124e-07,
+        "total_power_all_boxes_mean": 11.664998776560719
+      },
+      "improvement_guard_wall_pct": 89.7302791180799,
+      "improvement_guard_net_pct": 99.94044918930534,
+      "improvement_no_guard_pct": 97.89829928774566
+    },
+    "100000": {
+      "baseline": {
+        "mean_power_per_box": 1.958848313040613,
+        "std_across_repeats": 8.249355038203503e-06,
+        "min_repeat": 1.958831705164747,
+        "max_repeat": 1.9588590523831444,
+        "ci95_half_width": 5.113003225029247e-06,
+        "total_power_all_boxes_mean": 195884.83130406128
+      },
+      "checkerboard_no_guard": {
+        "mean_power_per_box": 0.04115168695938715,
+        "std_across_repeats": 8.24935503817206e-06,
+        "min_repeat": 0.041140947616855626,
+        "max_repeat": 0.04116829483525282,
+        "ci95_half_width": 5.113003225009758e-06,
+        "total_power_all_boxes_mean": 4115.168695938715
+      },
+      "checkerboard_guard_wall": {
+        "mean_power_per_box": 0.2011664344828079,
+        "std_across_repeats": 7.886084193168643e-08,
+        "min_repeat": 0.20116631655846767,
+        "max_repeat": 0.20116653528241887,
+        "ci95_half_width": 4.887845622571778e-08,
+        "total_power_all_boxes_mean": 20116.643448280793
+      },
+      "checkerboard_guard_net": {
+        "mean_power_per_box": 0.0011664344828078922,
+        "std_across_repeats": 7.88608419411474e-08,
+        "min_repeat": 0.0011663165584676462,
+        "max_repeat": 0.001166535282418862,
+        "ci95_half_width": 4.8878456231581755e-08,
+        "total_power_all_boxes_mean": 116.64344828078923
+      },
+      "improvement_guard_wall_pct": 89.73037201790535,
+      "improvement_guard_net_pct": 99.94045304707656,
+      "improvement_no_guard_pct": 97.89918970828785
+    },
+    "1000000": {
+      "baseline": {
+        "mean_power_per_box": 1.9588496584328454,
+        "std_across_repeats": 3.008180372358985e-06,
+        "min_repeat": 1.9588445561037293,
+        "max_repeat": 1.9588540380810522,
+        "ci95_half_width": 1.8644895114964916e-06,
+        "total_power_all_boxes_mean": 1958849.6584328455
+      },
+      "checkerboard_no_guard": {
+        "mean_power_per_box": 0.04115034156715443,
+        "std_across_repeats": 3.008180372326511e-06,
+        "min_repeat": 0.04114596191894784,
+        "max_repeat": 0.041155443896270724,
+        "ci95_half_width": 1.864489511476364e-06,
+        "total_power_all_boxes_mean": 41150.34156715443
+      },
+      "checkerboard_guard_wall": {
+        "mean_power_per_box": 0.20116642578492572,
+        "std_across_repeats": 2.5006624519040055e-08,
+        "min_repeat": 0.2011663983071578,
+        "max_repeat": 0.201166463224725,
+        "ci95_half_width": 1.5499266454264723e-08,
+        "total_power_all_boxes_mean": 201166.42578492573
+      },
+      "checkerboard_guard_net": {
+        "mean_power_per_box": 0.0011664257849257364,
+        "std_across_repeats": 2.5006624518164395e-08,
+        "min_repeat": 0.0011663983071577798,
+        "max_repeat": 0.0011664632247249855,
+        "ci95_half_width": 1.5499266453721984e-08,
+        "total_power_all_boxes_mean": 1166.4257849257365
+      },
+      "improvement_guard_wall_pct": 89.73037951540056,
+      "improvement_guard_net_pct": 99.94045353200517,
+      "improvement_no_guard_pct": 97.89925983395396
+    }
+  },
+  "elapsed_seconds": 190.39978575706482,
+  "status": "complete"
+}

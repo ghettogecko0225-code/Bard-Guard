@@ -1,0 +1,40 @@
+
+Bard Guard — Big Run, fresh from Step 1
+Hive Pulse Interactive, Kevin Neely, Nov 2026
+
+MODEL — written down so the numbers are honest, not a stub:
+- Each box = [Black switch A + White switch B + (Step 2 only) tiny guard]
+- Base power: 1.0 unit per switch per cycle, so 2.0 units per box if
+  nothing cancels. Units are NORMALIZED sim units, not real watts.
+  Real watts only come later on F1 FPGA (Test Plan Step 3).
+- Drift: per box per cycle, phase error delta ~ Uniform(0, 0.5) rad,
+  exactly as the Addendum says: "Add random thermal drift per box
+  (0 to 0.5 rad)".
+- Step 1 Baseline — 2 switches normal, in phase:
+    power_per_box = 2 * cos^2(delta/2)
+    (phasor sum of two in-phase switches, slightly drifted apart)
+- Step 2 Checkerboard, NO guard (control):
+    ideal phase difference = pi (180 deg), error = delta
+    power_per_box = 2 * sin^2(delta/2)
+    (phasor sum of two opposite switches: 1 + cos(pi+delta) magnitude)
+- Step 2 Checkerboard + Guard (the real test):
+    guard holds 180 deg to within 0.05 rad (~2.9 deg):
+    delta_guard = min(delta, 0.05)
+    power_per_box = 2 * sin^2(delta_guard/2) + guard_overhead
+    guard_overhead = 0.20 units per box = 10% of baseline 2.0,
+    per Addendum: dumb guard ~2 transistors, ~10% overhead if simple.
+    Also reported: guard powered by discharge net (overhead 0 from
+    wall), as a separate variant — the net is untested, so the
+    wall-powered number is the conservative primary result.
+- Heat in this sim = uncancelled power above, same normalized units.
+- Ladder: N = 1,000 / 10,000 / 100,000 / 1,000,000 boxes
+  Cycles: 200 clock cycles per repeat
+  Repeats: 10 independent repeats per N, fixed seeds for reproducibility
+  Seed base: 20261119
+
+Outputs (all in --out-dir):
+  bard_guard_big_run_summary.json  — aggregated mean/std/CI per N/condition
+  bard_guard_big_run_repeats.csv   — one row per repeat
+  bard_guard_big_run_timeseries.csv — mean power per box per cycle,
+    averaged across repeats, per N/condition
+  bard_guard_big_run_model.txt     — this model, in plain language

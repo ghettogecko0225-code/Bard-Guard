@@ -60,7 +60,7 @@ Flow: Energy out from stack → Net → Recycled power back to Guards
 
 ## 6. POWER — UNTESTED, HONEST NUMBERS
 
-We have NOT tested this yet. No FPGA test, no sim, no real numbers. Anything below is a hypothesis to test, NOT a fact.  
+**Update Nov 28, 2026:** Testing has started — computer sim, chip logic sim and a real FPGA design on AWS F2. See [RESULTS.md](RESULTS.md) for the real numbers. Anything below is the original hypothesis, NOT a fact.  
 Normal M40: 250W  
 Hypothesis IF theory works: Bard Guard M40 same speed, same cores could be lower because:  
 Less waste = could run at lower voltage (power is V squared)  
