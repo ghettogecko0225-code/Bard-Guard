@@ -1,0 +1,4 @@
+{"chosen_design": "16k", "nboxes": 16384, "agfi": "YOUR-AGFI-ID",
+ "timing_32k": "?", "afi_32k": "failed", "agfi_32k": "",
+ "timing_16k": "met", "afi_16k": "available", "agfi_16k": "YOUR-AGFI-ID",
+ "clock": "clk_main_a0, recipe A1 (250 MHz)", "started_utc_epoch": 1795877235}

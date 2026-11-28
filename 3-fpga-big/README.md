@@ -1,4 +1,4 @@
-# Bard Guard step 4 -- BIG TEST (prepared 2026-11-28, NOT launched)
+# Bard Guard step 4 -- BIG TEST (ran 2026-11-28 on a real F2 card -- results in results/ and ../RESULTS.md Test 4)
 
 One f2.6xlarge run: build 32,768-box and 16,384-box designs side by side,
 make AFIs, load the best one, run the full test sequence with the card's
