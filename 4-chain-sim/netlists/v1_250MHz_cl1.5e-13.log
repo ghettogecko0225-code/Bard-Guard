@@ -1,0 +1,88 @@
+
+Note: No compatibility mode selected!
+
+
+Circuit: * bard guard chain sim v1 f=250mhz
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vdd                                          1
+vctl                                         1
+ca_i                                         0
+cb_i                                         0
+bam                                   0.999979
+ca                                 4.76111e-05
+bbm                                   0.999979
+cb                                 4.76111e-05
+a0                                     0.99998
+b0                                     0.99998
+a1                                     0.99998
+b1                                     0.99998
+a2                                     0.99998
+b2                                     0.99998
+a3                                     0.99998
+b3                                     0.99998
+a4                                     0.99998
+b4                                     0.99998
+a5                                     0.99998
+b5                                     0.99998
+a6                                     0.99998
+b6                                     0.99998
+a7                                     0.99998
+b7                                     0.99998
+vcb#branch                         6.98684e-09
+vca#branch                         6.98684e-09
+vctl#branch                       -1.05548e-06
+vdd#branch                        -7.63996e-07
+
+ Reference value :  8.59500e-10
+ Reference value :  1.77350e-09
+ Reference value :  2.71250e-09
+ Reference value :  3.51450e-09
+ Reference value :  4.27550e-09
+ Reference value :  5.09650e-09
+ Reference value :  5.96350e-09
+ Reference value :  6.66250e-09
+ Reference value :  7.45450e-09
+ Reference value :  8.12150e-09
+ Reference value :  9.01350e-09
+ Reference value :  9.96750e-09
+ Reference value :  1.07995e-08
+ Reference value :  1.14945e-08
+ Reference value :  1.21685e-08
+ Reference value :  1.29955e-08
+ Reference value :  1.38465e-08
+ Reference value :  1.45305e-08
+ Reference value :  1.54385e-08
+ Reference value :  1.62595e-08
+ Reference value :  1.69735e-08
+ Reference value :  1.77125e-08
+ Reference value :  1.84155e-08
+ Reference value :  1.90995e-08
+ Reference value :  1.98575e-08
+ Reference value :  2.07275e-08
+ Reference value :  2.16145e-08
+ Reference value :  2.22805e-08
+ Reference value :  2.30935e-08
+ Reference value :  2.37065e-08
+ Reference value :  2.44195e-08
+ Reference value :  2.53535e-08
+ Reference value :  2.60605e-08
+ Reference value :  2.68465e-08
+ Reference value :  2.73845e-08
+No. of Data Rows : 28089
+evdd                =  9.71615e-12 from=  1.20000e-08 to=  2.80000e-08
+ectl                =  3.01502e-13 from=  1.20000e-08 to=  2.80000e-08
+ex = 0.000000e+00
+amax                =  1.001295e+00 at=  1.201950e-08
+amin                =  -7.194977e-04 at=  1.801750e-08
+bmax                =  1.001295e+00 at=  1.201950e-08
+bmin                =  -7.194977e-04 at=  1.801750e-08
+Note: Simulation executed from .control section 
+Using SPARSE 1.3 as Direct Linear Solver

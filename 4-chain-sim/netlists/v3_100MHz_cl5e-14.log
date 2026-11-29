@@ -1,0 +1,214 @@
+
+Note: No compatibility mode selected!
+
+
+Circuit: * bard guard chain sim v3 f=100mhz
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vdd                                          1
+vctl                                         1
+da_i                                         1
+db_i                                         0
+en_i                                         0
+sh_i                                         0
+bdam                               4.66448e-05
+da                                    0.999979
+bdbm                                  0.999979
+db                                  4.9398e-05
+benm                                  0.999979
+en                                 4.67392e-05
+enb                                   0.999979
+bshm                                  0.999979
+sh                                 4.67558e-05
+shb                                   0.999979
+a0p                                   0.903456
+a0                                    0.111506
+a0n                                1.01135e-06
+b0p                                   0.999999
+b0                                    0.835711
+b0n                                  0.0767172
+ra                                    0.434725
+rb                                    0.434725
+a1p                                   0.903456
+a1                                    0.111506
+a1n                                1.01135e-06
+b1p                                   0.999999
+b1                                    0.835711
+b1n                                  0.0767172
+a2p                                   0.903456
+a2                                    0.111506
+a2n                                1.01135e-06
+b2p                                   0.999999
+b2                                    0.835711
+b2n                                  0.0767172
+a3p                                   0.903456
+a3                                    0.111506
+a3n                                1.01135e-06
+b3p                                   0.999999
+b3                                    0.835711
+b3n                                  0.0767172
+a4p                                   0.903456
+a4                                    0.111506
+a4n                                1.01135e-06
+b4p                                   0.999999
+b4                                    0.835711
+b4n                                  0.0767172
+a5p                                   0.903456
+a5                                    0.111506
+a5n                                1.01135e-06
+b5p                                   0.999999
+b5                                    0.835711
+b5n                                  0.0767172
+a6p                                   0.903456
+a6                                    0.111506
+a6n                                1.01135e-06
+b6p                                   0.999999
+b6                                    0.835711
+b6n                                  0.0767172
+a7p                                   0.903456
+a7                                    0.111506
+a7n                                1.01135e-06
+b7p                                   0.999999
+b7                                    0.835711
+b7n                                  0.0767172
+vsh#branch                         6.98684e-09
+ven#branch                         6.98684e-09
+vdb#branch                         6.98684e-09
+vda#branch                        -3.31396e-09
+vctl#branch                       -2.51153e-06
+vdd#branch                        -6.96805e-08
+
+ Reference value :  4.83750e-10
+ Reference value :  1.03375e-09
+ Reference value :  1.50125e-09
+ Reference value :  2.10875e-09
+ Reference value :  2.67125e-09
+ Reference value :  3.22125e-09
+ Reference value :  3.82875e-09
+ Reference value :  4.41375e-09
+ Reference value :  4.97375e-09
+ Reference value :  5.34875e-09
+ Reference value :  5.82625e-09
+ Reference value :  6.35375e-09
+ Reference value :  7.09875e-09
+ Reference value :  7.84375e-09
+ Reference value :  8.62625e-09
+ Reference value :  9.35375e-09
+ Reference value :  9.93375e-09
+ Reference value :  1.04162e-08
+ Reference value :  1.09962e-08
+ Reference value :  1.16387e-08
+ Reference value :  1.23462e-08
+ Reference value :  1.30062e-08
+ Reference value :  1.36862e-08
+ Reference value :  1.44212e-08
+ Reference value :  1.50362e-08
+ Reference value :  1.57712e-08
+ Reference value :  1.63208e-08
+ Reference value :  1.68937e-08
+ Reference value :  1.74712e-08
+ Reference value :  1.81387e-08
+ Reference value :  1.88412e-08
+ Reference value :  1.95587e-08
+ Reference value :  2.01262e-08
+ Reference value :  2.08087e-08
+ Reference value :  2.14837e-08
+ Reference value :  2.22562e-08
+ Reference value :  2.30187e-08
+ Reference value :  2.37337e-08
+ Reference value :  2.44037e-08
+ Reference value :  2.49563e-08
+ Reference value :  2.54987e-08
+ Reference value :  2.61137e-08
+ Reference value :  2.65912e-08
+ Reference value :  2.71662e-08
+ Reference value :  2.78387e-08
+ Reference value :  2.85137e-08
+ Reference value :  2.91512e-08
+ Reference value :  2.97162e-08
+ Reference value :  3.03588e-08
+ Reference value :  3.11013e-08
+ Reference value :  3.16263e-08
+ Reference value :  3.22438e-08
+ Reference value :  3.29988e-08
+ Reference value :  3.35888e-08
+ Reference value :  3.40938e-08
+ Reference value :  3.47188e-08
+ Reference value :  3.51463e-08
+ Reference value :  3.56463e-08
+ Reference value :  3.62703e-08
+ Reference value :  3.70038e-08
+ Reference value :  3.77263e-08
+ Reference value :  3.83713e-08
+ Reference value :  3.88588e-08
+ Reference value :  3.93513e-08
+ Reference value :  3.99363e-08
+ Reference value :  4.03538e-08
+ Reference value :  4.10363e-08
+ Reference value :  4.16938e-08
+ Reference value :  4.23538e-08
+ Reference value :  4.29088e-08
+ Reference value :  4.36888e-08
+ Reference value :  4.43238e-08
+ Reference value :  4.48538e-08
+ Reference value :  4.54463e-08
+ Reference value :  4.61288e-08
+ Reference value :  4.66013e-08
+ Reference value :  4.73488e-08
+ Reference value :  4.80188e-08
+ Reference value :  4.86288e-08
+ Reference value :  4.91763e-08
+ Reference value :  4.98013e-08
+ Reference value :  5.02863e-08
+ Reference value :  5.08438e-08
+ Reference value :  5.12913e-08
+ Reference value :  5.19238e-08
+ Reference value :  5.25463e-08
+ Reference value :  5.31613e-08
+ Reference value :  5.37863e-08
+ Reference value :  5.44213e-08
+ Reference value :  5.50088e-08
+ Reference value :  5.55938e-08
+ Reference value :  5.61738e-08
+ Reference value :  5.67288e-08
+ Reference value :  5.74213e-08
+ Reference value :  5.79988e-08
+ Reference value :  5.85988e-08
+ Reference value :  5.93163e-08
+ Reference value :  6.00163e-08
+ Reference value :  6.05888e-08
+ Reference value :  6.11063e-08
+ Reference value :  6.16038e-08
+ Reference value :  6.22038e-08
+ Reference value :  6.28663e-08
+ Reference value :  6.32063e-08
+ Reference value :  6.39138e-08
+ Reference value :  6.45763e-08
+ Reference value :  6.50588e-08
+ Reference value :  6.55813e-08
+ Reference value :  6.60788e-08
+ Reference value :  6.64613e-08
+ Reference value :  6.71838e-08
+ Reference value :  6.78238e-08
+ Reference value :  6.84563e-08
+ Reference value :  6.89563e-08
+ Reference value :  6.95488e-08
+No. of Data Rows : 28299
+evdd                =  1.98877e-12 from=  3.00000e-08 to=  7.00000e-08
+ectl                =  1.71253e-12 from=  3.00000e-08 to=  7.00000e-08
+ex = 0.000000e+00
+amax                =  1.019565e+00 at=  3.503875e-08
+amin                =  -7.104285e-03 at=  3.999125e-08
+bmax                =  1.019565e+00 at=  3.003875e-08
+bmin                =  -7.104285e-03 at=  3.499125e-08
+ash                 =  5.080053e-01
+bsh                 =  5.080416e-01
+Note: Simulation executed from .control section 
+Using SPARSE 1.3 as Direct Linear Solver

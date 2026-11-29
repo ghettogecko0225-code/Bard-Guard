@@ -1,0 +1,226 @@
+{
+ "what": "Bard Guard step 5b: break-even load for the chain idea (ngspice 42, PTM 45nm HP, VDD 1.0 V)",
+ "units": "fJ per pair per clock (energy drawn from supply = heat); load in fF per switch",
+ "method": "normal (v1), checkerboard (v2, identical to v1), chain direct pour (v3), chain + coil Q=10 (v4, coil retuned per load over 4 sizes, best kept). Break-even = linear interpolation where chain first drops below normal.",
+ "sharing_note": "npair = pairs sharing one set of control drivers; drivers scaled (stage2 x npair/8, stage1 x sqrt(npair/8))",
+ "real_world_refs": {
+  "wire_cap": "~0.20 fF/um, Intel 45nm M1-M3 (Duke CompSci 220 lecture slides, from Krste Asanovic, MIT): http://courses.cs.duke.edu/cps220/fall10/lectures/01_tcppr_6up.pdf",
+  "gate_cap": "~1 fF per um of transistor width, roughly constant across processes (Harris/Weste-style 'Scaling & Economics' lecture: https://www.slideserve.com/halcomb/lecture-15-scaling-amp-economics-powerpoint-ppt-presentation); ~2 fF/um worst case incl. overlap (Hodges, via https://www.scribd.com/presentation/245208433/CES522Lecture7Delay-1)",
+  "offchip": "off-chip bus ~3 pF per bit (same Scaling lecture quiz)"
+ },
+ "results": {
+  "250MHz_8pairs": {
+   "breakeven_chain_fF": 44.6,
+   "breakeven_coil_fF": 25.7,
+   "rows": [
+    {
+     "load_fF": 5,
+     "normal": 22.89,
+     "chain": 62.13,
+     "chain_pct": 171.4,
+     "coil": 58.31,
+     "coil_pct": 154.7
+    },
+    {
+     "load_fF": 10,
+     "normal": 32.97,
+     "chain": 67.34,
+     "chain_pct": 104.2,
+     "coil": 58.92,
+     "coil_pct": 78.7
+    },
+    {
+     "load_fF": 20,
+     "normal": 53.04,
+     "chain": 77.53,
+     "chain_pct": 46.2,
+     "coil": 61.98,
+     "coil_pct": 16.9
+    },
+    {
+     "load_fF": 30,
+     "normal": 73.06,
+     "chain": 87.61,
+     "chain_pct": 19.9,
+     "coil": 66.44,
+     "coil_pct": -9.1
+    },
+    {
+     "load_fF": 50,
+     "normal": 113.08,
+     "chain": 107.68,
+     "chain_pct": -4.8,
+     "coil": 76.41,
+     "coil_pct": -32.4
+    },
+    {
+     "load_fF": 75,
+     "normal": 163.08,
+     "chain": 132.77,
+     "chain_pct": -18.6,
+     "coil": 94.5,
+     "coil_pct": -42.1
+    },
+    {
+     "load_fF": 100,
+     "normal": 213.07,
+     "chain": 158.09,
+     "chain_pct": -25.8,
+     "coil": 114.49,
+     "coil_pct": -46.3
+    },
+    {
+     "load_fF": 150,
+     "normal": 313.05,
+     "chain": 210.45,
+     "chain_pct": -32.8,
+     "coil": 161.63,
+     "coil_pct": -48.4
+    },
+    {
+     "load_fF": 200,
+     "normal": 413.03,
+     "chain": 266.18,
+     "chain_pct": -35.6,
+     "coil": 218.12,
+     "coil_pct": -47.2
+    },
+    {
+     "load_fF": 300,
+     "normal": 612.96,
+     "chain": 388.44,
+     "chain_pct": -36.6,
+     "coil": 347.84,
+     "coil_pct": -43.3
+    }
+   ]
+  },
+  "100MHz_8pairs": {
+   "breakeven_chain_fF": 48.8,
+   "breakeven_coil_fF": 27.5,
+   "rows": [
+    {
+     "load_fF": 10,
+     "normal": 36.79,
+     "chain": 75.34,
+     "chain_pct": 104.8,
+     "coil": 67.08,
+     "coil_pct": 82.3
+    },
+    {
+     "load_fF": 30,
+     "normal": 76.83,
+     "chain": 95.59,
+     "chain_pct": 24.4,
+     "coil": 72.52,
+     "coil_pct": -5.6
+    },
+    {
+     "load_fF": 50,
+     "normal": 116.84,
+     "chain": 115.67,
+     "chain_pct": -1.0,
+     "coil": 78.69,
+     "coil_pct": -32.7
+    },
+    {
+     "load_fF": 100,
+     "normal": 216.83,
+     "chain": 165.72,
+     "chain_pct": -23.6,
+     "coil": 101.18,
+     "coil_pct": -53.3
+    },
+    {
+     "load_fF": 200,
+     "normal": 416.79,
+     "chain": 265.89,
+     "chain_pct": -36.2,
+     "coil": 163.61,
+     "coil_pct": -60.7
+    }
+   ]
+  },
+  "250MHz_32pairs": {
+   "breakeven_chain_fF": 42.6,
+   "breakeven_coil_fF": 24.8,
+   "rows": [
+    {
+     "load_fF": 5,
+     "normal": 21.96,
+     "chain": 59.2,
+     "chain_pct": 169.5,
+     "coil": 55.13,
+     "coil_pct": 151.0
+    },
+    {
+     "load_fF": 10,
+     "normal": 32.03,
+     "chain": 64.43,
+     "chain_pct": 101.2,
+     "coil": 56.13,
+     "coil_pct": 75.2
+    },
+    {
+     "load_fF": 20,
+     "normal": 52.09,
+     "chain": 74.64,
+     "chain_pct": 43.3,
+     "coil": 59.01,
+     "coil_pct": 13.3
+    },
+    {
+     "load_fF": 30,
+     "normal": 72.12,
+     "chain": 84.73,
+     "chain_pct": 17.5,
+     "coil": 64.5,
+     "coil_pct": -10.6
+    },
+    {
+     "load_fF": 50,
+     "normal": 112.14,
+     "chain": 104.81,
+     "chain_pct": -6.5,
+     "coil": 73.83,
+     "coil_pct": -34.2
+    },
+    {
+     "load_fF": 100,
+     "normal": 212.13,
+     "chain": 155.25,
+     "chain_pct": -26.8,
+     "coil": 112.33,
+     "coil_pct": -47.0
+    }
+   ]
+  },
+  "250MHz_128pairs": {
+   "breakeven_chain_fF": null,
+   "breakeven_coil_fF": null,
+   "rows": [
+    {
+     "load_fF": 10,
+     "normal": 37.61,
+     "chain": 88.39,
+     "chain_pct": 135.0,
+     "coil": 80.15,
+     "coil_pct": 113.1
+    },
+    {
+     "load_fF": 30,
+     "normal": 77.51,
+     "chain": 108.71,
+     "chain_pct": 40.3,
+     "coil": 88.65,
+     "coil_pct": 14.4
+    }
+   ]
+  }
+ },
+ "sanity": {
+  "normal_slope_fJ_per_fF_per_pair": 1.9994,
+  "expected_CV2_x2": 2.0,
+  "checkerboard_equals_normal": true
+ }
+}

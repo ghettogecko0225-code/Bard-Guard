@@ -1,0 +1,499 @@
+* Bard Guard chain sim v3 f=250MHz
+.include ../models/PTM45nm_HP.sp
+.option nomod
+.param vdd=1.0
+Vdd vdd 0 1.0
+Vctl vctl 0 1.0
+Vda da_i 0 PULSE(1.0 0 5.200000000000001e-10 2.0000000000000002e-11 2.0000000000000002e-11 1.98e-09 4e-09)
+Vdb db_i 0 PULSE(0 1.0 5.200000000000001e-10 2.0000000000000002e-11 2.0000000000000002e-11 1.98e-09 4e-09)
+Ven en_i 0 PULSE(0 1.0 5.200000000000001e-10 2.0000000000000002e-11 2.0000000000000002e-11 1.44e-09 2e-09)
+Vsh sh_i 0 PULSE(0 1.0 0 2.0000000000000002e-11 2.0000000000000002e-11 4.6e-10 2e-09)
+MpBDAa BDAm da_i vctl vctl pmos W=6.4u L=45n
+MnBDAa BDAm da_i 0 0 nmos W=3.2u L=45n
+MpBDAb da BDAm vctl vctl pmos W=12.8u L=45n
+MnBDAb da BDAm 0 0 nmos W=6.4u L=45n
+MpBDBa BDBm db_i vctl vctl pmos W=6.4u L=45n
+MnBDBa BDBm db_i 0 0 nmos W=3.2u L=45n
+MpBDBb db BDBm vctl vctl pmos W=12.8u L=45n
+MnBDBb db BDBm 0 0 nmos W=6.4u L=45n
+MpBENa BENm en_i vctl vctl pmos W=6.4u L=45n
+MnBENa BENm en_i 0 0 nmos W=3.2u L=45n
+MpBENb en BENm vctl vctl pmos W=12.8u L=45n
+MnBENb en BENm 0 0 nmos W=6.4u L=45n
+MpENB enb en vctl vctl pmos W=12.8u L=45n
+MnENB enb en 0 0 nmos W=6.4u L=45n
+MpBSHa BSHm sh_i vctl vctl pmos W=6.4u L=45n
+MnBSHa BSHm sh_i 0 0 nmos W=3.2u L=45n
+MpBSHb sh BSHm vctl vctl pmos W=12.8u L=45n
+MnBSHb sh BSHm 0 0 nmos W=6.4u L=45n
+MpSHB shb sh vctl vctl pmos W=12.8u L=45n
+MnSHB shb sh 0 0 nmos W=6.4u L=45n
+MpA01 A0p da vdd vdd pmos W=1.6u L=45n
+MpA02 a0 enb A0p vdd pmos W=1.6u L=45n
+MnA02 a0 en A0n 0 nmos W=0.8u L=45n
+MnA01 A0n da 0 0 nmos W=0.8u L=45n
+MpB01 B0p db vdd vdd pmos W=1.6u L=45n
+MpB02 b0 enb B0p vdd pmos W=1.6u L=45n
+MnB02 b0 en B0n 0 nmos W=0.8u L=45n
+MnB01 B0n db 0 0 nmos W=0.8u L=45n
+CA0 a0 0 1e-13
+CB0 b0 0 1e-13
+MnGA0 a0 sh ra 0 nmos W=0.8u L=45n
+MpGA0 a0 shb ra vdd pmos W=0.8u L=45n
+MnGB0 b0 sh rb 0 nmos W=0.8u L=45n
+MpGB0 b0 shb rb vdd pmos W=0.8u L=45n
+MpA11 A1p da vdd vdd pmos W=1.6u L=45n
+MpA12 a1 enb A1p vdd pmos W=1.6u L=45n
+MnA12 a1 en A1n 0 nmos W=0.8u L=45n
+MnA11 A1n da 0 0 nmos W=0.8u L=45n
+MpB11 B1p db vdd vdd pmos W=1.6u L=45n
+MpB12 b1 enb B1p vdd pmos W=1.6u L=45n
+MnB12 b1 en B1n 0 nmos W=0.8u L=45n
+MnB11 B1n db 0 0 nmos W=0.8u L=45n
+CA1 a1 0 1e-13
+CB1 b1 0 1e-13
+MnGA1 a1 sh ra 0 nmos W=0.8u L=45n
+MpGA1 a1 shb ra vdd pmos W=0.8u L=45n
+MnGB1 b1 sh rb 0 nmos W=0.8u L=45n
+MpGB1 b1 shb rb vdd pmos W=0.8u L=45n
+MpA21 A2p da vdd vdd pmos W=1.6u L=45n
+MpA22 a2 enb A2p vdd pmos W=1.6u L=45n
+MnA22 a2 en A2n 0 nmos W=0.8u L=45n
+MnA21 A2n da 0 0 nmos W=0.8u L=45n
+MpB21 B2p db vdd vdd pmos W=1.6u L=45n
+MpB22 b2 enb B2p vdd pmos W=1.6u L=45n
+MnB22 b2 en B2n 0 nmos W=0.8u L=45n
+MnB21 B2n db 0 0 nmos W=0.8u L=45n
+CA2 a2 0 1e-13
+CB2 b2 0 1e-13
+MnGA2 a2 sh ra 0 nmos W=0.8u L=45n
+MpGA2 a2 shb ra vdd pmos W=0.8u L=45n
+MnGB2 b2 sh rb 0 nmos W=0.8u L=45n
+MpGB2 b2 shb rb vdd pmos W=0.8u L=45n
+MpA31 A3p da vdd vdd pmos W=1.6u L=45n
+MpA32 a3 enb A3p vdd pmos W=1.6u L=45n
+MnA32 a3 en A3n 0 nmos W=0.8u L=45n
+MnA31 A3n da 0 0 nmos W=0.8u L=45n
+MpB31 B3p db vdd vdd pmos W=1.6u L=45n
+MpB32 b3 enb B3p vdd pmos W=1.6u L=45n
+MnB32 b3 en B3n 0 nmos W=0.8u L=45n
+MnB31 B3n db 0 0 nmos W=0.8u L=45n
+CA3 a3 0 1e-13
+CB3 b3 0 1e-13
+MnGA3 a3 sh ra 0 nmos W=0.8u L=45n
+MpGA3 a3 shb ra vdd pmos W=0.8u L=45n
+MnGB3 b3 sh rb 0 nmos W=0.8u L=45n
+MpGB3 b3 shb rb vdd pmos W=0.8u L=45n
+MpA41 A4p da vdd vdd pmos W=1.6u L=45n
+MpA42 a4 enb A4p vdd pmos W=1.6u L=45n
+MnA42 a4 en A4n 0 nmos W=0.8u L=45n
+MnA41 A4n da 0 0 nmos W=0.8u L=45n
+MpB41 B4p db vdd vdd pmos W=1.6u L=45n
+MpB42 b4 enb B4p vdd pmos W=1.6u L=45n
+MnB42 b4 en B4n 0 nmos W=0.8u L=45n
+MnB41 B4n db 0 0 nmos W=0.8u L=45n
+CA4 a4 0 1e-13
+CB4 b4 0 1e-13
+MnGA4 a4 sh ra 0 nmos W=0.8u L=45n
+MpGA4 a4 shb ra vdd pmos W=0.8u L=45n
+MnGB4 b4 sh rb 0 nmos W=0.8u L=45n
+MpGB4 b4 shb rb vdd pmos W=0.8u L=45n
+MpA51 A5p da vdd vdd pmos W=1.6u L=45n
+MpA52 a5 enb A5p vdd pmos W=1.6u L=45n
+MnA52 a5 en A5n 0 nmos W=0.8u L=45n
+MnA51 A5n da 0 0 nmos W=0.8u L=45n
+MpB51 B5p db vdd vdd pmos W=1.6u L=45n
+MpB52 b5 enb B5p vdd pmos W=1.6u L=45n
+MnB52 b5 en B5n 0 nmos W=0.8u L=45n
+MnB51 B5n db 0 0 nmos W=0.8u L=45n
+CA5 a5 0 1e-13
+CB5 b5 0 1e-13
+MnGA5 a5 sh ra 0 nmos W=0.8u L=45n
+MpGA5 a5 shb ra vdd pmos W=0.8u L=45n
+MnGB5 b5 sh rb 0 nmos W=0.8u L=45n
+MpGB5 b5 shb rb vdd pmos W=0.8u L=45n
+MpA61 A6p da vdd vdd pmos W=1.6u L=45n
+MpA62 a6 enb A6p vdd pmos W=1.6u L=45n
+MnA62 a6 en A6n 0 nmos W=0.8u L=45n
+MnA61 A6n da 0 0 nmos W=0.8u L=45n
+MpB61 B6p db vdd vdd pmos W=1.6u L=45n
+MpB62 b6 enb B6p vdd pmos W=1.6u L=45n
+MnB62 b6 en B6n 0 nmos W=0.8u L=45n
+MnB61 B6n db 0 0 nmos W=0.8u L=45n
+CA6 a6 0 1e-13
+CB6 b6 0 1e-13
+MnGA6 a6 sh ra 0 nmos W=0.8u L=45n
+MpGA6 a6 shb ra vdd pmos W=0.8u L=45n
+MnGB6 b6 sh rb 0 nmos W=0.8u L=45n
+MpGB6 b6 shb rb vdd pmos W=0.8u L=45n
+MpA71 A7p da vdd vdd pmos W=1.6u L=45n
+MpA72 a7 enb A7p vdd pmos W=1.6u L=45n
+MnA72 a7 en A7n 0 nmos W=0.8u L=45n
+MnA71 A7n da 0 0 nmos W=0.8u L=45n
+MpB71 B7p db vdd vdd pmos W=1.6u L=45n
+MpB72 b7 enb B7p vdd pmos W=1.6u L=45n
+MnB72 b7 en B7n 0 nmos W=0.8u L=45n
+MnB71 B7n db 0 0 nmos W=0.8u L=45n
+CA7 a7 0 1e-13
+CB7 b7 0 1e-13
+MnGA7 a7 sh ra 0 nmos W=0.8u L=45n
+MpGA7 a7 shb ra vdd pmos W=0.8u L=45n
+MnGB7 b7 sh rb 0 nmos W=0.8u L=45n
+MpGB7 b7 shb rb vdd pmos W=0.8u L=45n
+MpA81 A8p da vdd vdd pmos W=1.6u L=45n
+MpA82 a8 enb A8p vdd pmos W=1.6u L=45n
+MnA82 a8 en A8n 0 nmos W=0.8u L=45n
+MnA81 A8n da 0 0 nmos W=0.8u L=45n
+MpB81 B8p db vdd vdd pmos W=1.6u L=45n
+MpB82 b8 enb B8p vdd pmos W=1.6u L=45n
+MnB82 b8 en B8n 0 nmos W=0.8u L=45n
+MnB81 B8n db 0 0 nmos W=0.8u L=45n
+CA8 a8 0 1e-13
+CB8 b8 0 1e-13
+MnGA8 a8 sh ra 0 nmos W=0.8u L=45n
+MpGA8 a8 shb ra vdd pmos W=0.8u L=45n
+MnGB8 b8 sh rb 0 nmos W=0.8u L=45n
+MpGB8 b8 shb rb vdd pmos W=0.8u L=45n
+MpA91 A9p da vdd vdd pmos W=1.6u L=45n
+MpA92 a9 enb A9p vdd pmos W=1.6u L=45n
+MnA92 a9 en A9n 0 nmos W=0.8u L=45n
+MnA91 A9n da 0 0 nmos W=0.8u L=45n
+MpB91 B9p db vdd vdd pmos W=1.6u L=45n
+MpB92 b9 enb B9p vdd pmos W=1.6u L=45n
+MnB92 b9 en B9n 0 nmos W=0.8u L=45n
+MnB91 B9n db 0 0 nmos W=0.8u L=45n
+CA9 a9 0 1e-13
+CB9 b9 0 1e-13
+MnGA9 a9 sh ra 0 nmos W=0.8u L=45n
+MpGA9 a9 shb ra vdd pmos W=0.8u L=45n
+MnGB9 b9 sh rb 0 nmos W=0.8u L=45n
+MpGB9 b9 shb rb vdd pmos W=0.8u L=45n
+MpA101 A10p da vdd vdd pmos W=1.6u L=45n
+MpA102 a10 enb A10p vdd pmos W=1.6u L=45n
+MnA102 a10 en A10n 0 nmos W=0.8u L=45n
+MnA101 A10n da 0 0 nmos W=0.8u L=45n
+MpB101 B10p db vdd vdd pmos W=1.6u L=45n
+MpB102 b10 enb B10p vdd pmos W=1.6u L=45n
+MnB102 b10 en B10n 0 nmos W=0.8u L=45n
+MnB101 B10n db 0 0 nmos W=0.8u L=45n
+CA10 a10 0 1e-13
+CB10 b10 0 1e-13
+MnGA10 a10 sh ra 0 nmos W=0.8u L=45n
+MpGA10 a10 shb ra vdd pmos W=0.8u L=45n
+MnGB10 b10 sh rb 0 nmos W=0.8u L=45n
+MpGB10 b10 shb rb vdd pmos W=0.8u L=45n
+MpA111 A11p da vdd vdd pmos W=1.6u L=45n
+MpA112 a11 enb A11p vdd pmos W=1.6u L=45n
+MnA112 a11 en A11n 0 nmos W=0.8u L=45n
+MnA111 A11n da 0 0 nmos W=0.8u L=45n
+MpB111 B11p db vdd vdd pmos W=1.6u L=45n
+MpB112 b11 enb B11p vdd pmos W=1.6u L=45n
+MnB112 b11 en B11n 0 nmos W=0.8u L=45n
+MnB111 B11n db 0 0 nmos W=0.8u L=45n
+CA11 a11 0 1e-13
+CB11 b11 0 1e-13
+MnGA11 a11 sh ra 0 nmos W=0.8u L=45n
+MpGA11 a11 shb ra vdd pmos W=0.8u L=45n
+MnGB11 b11 sh rb 0 nmos W=0.8u L=45n
+MpGB11 b11 shb rb vdd pmos W=0.8u L=45n
+MpA121 A12p da vdd vdd pmos W=1.6u L=45n
+MpA122 a12 enb A12p vdd pmos W=1.6u L=45n
+MnA122 a12 en A12n 0 nmos W=0.8u L=45n
+MnA121 A12n da 0 0 nmos W=0.8u L=45n
+MpB121 B12p db vdd vdd pmos W=1.6u L=45n
+MpB122 b12 enb B12p vdd pmos W=1.6u L=45n
+MnB122 b12 en B12n 0 nmos W=0.8u L=45n
+MnB121 B12n db 0 0 nmos W=0.8u L=45n
+CA12 a12 0 1e-13
+CB12 b12 0 1e-13
+MnGA12 a12 sh ra 0 nmos W=0.8u L=45n
+MpGA12 a12 shb ra vdd pmos W=0.8u L=45n
+MnGB12 b12 sh rb 0 nmos W=0.8u L=45n
+MpGB12 b12 shb rb vdd pmos W=0.8u L=45n
+MpA131 A13p da vdd vdd pmos W=1.6u L=45n
+MpA132 a13 enb A13p vdd pmos W=1.6u L=45n
+MnA132 a13 en A13n 0 nmos W=0.8u L=45n
+MnA131 A13n da 0 0 nmos W=0.8u L=45n
+MpB131 B13p db vdd vdd pmos W=1.6u L=45n
+MpB132 b13 enb B13p vdd pmos W=1.6u L=45n
+MnB132 b13 en B13n 0 nmos W=0.8u L=45n
+MnB131 B13n db 0 0 nmos W=0.8u L=45n
+CA13 a13 0 1e-13
+CB13 b13 0 1e-13
+MnGA13 a13 sh ra 0 nmos W=0.8u L=45n
+MpGA13 a13 shb ra vdd pmos W=0.8u L=45n
+MnGB13 b13 sh rb 0 nmos W=0.8u L=45n
+MpGB13 b13 shb rb vdd pmos W=0.8u L=45n
+MpA141 A14p da vdd vdd pmos W=1.6u L=45n
+MpA142 a14 enb A14p vdd pmos W=1.6u L=45n
+MnA142 a14 en A14n 0 nmos W=0.8u L=45n
+MnA141 A14n da 0 0 nmos W=0.8u L=45n
+MpB141 B14p db vdd vdd pmos W=1.6u L=45n
+MpB142 b14 enb B14p vdd pmos W=1.6u L=45n
+MnB142 b14 en B14n 0 nmos W=0.8u L=45n
+MnB141 B14n db 0 0 nmos W=0.8u L=45n
+CA14 a14 0 1e-13
+CB14 b14 0 1e-13
+MnGA14 a14 sh ra 0 nmos W=0.8u L=45n
+MpGA14 a14 shb ra vdd pmos W=0.8u L=45n
+MnGB14 b14 sh rb 0 nmos W=0.8u L=45n
+MpGB14 b14 shb rb vdd pmos W=0.8u L=45n
+MpA151 A15p da vdd vdd pmos W=1.6u L=45n
+MpA152 a15 enb A15p vdd pmos W=1.6u L=45n
+MnA152 a15 en A15n 0 nmos W=0.8u L=45n
+MnA151 A15n da 0 0 nmos W=0.8u L=45n
+MpB151 B15p db vdd vdd pmos W=1.6u L=45n
+MpB152 b15 enb B15p vdd pmos W=1.6u L=45n
+MnB152 b15 en B15n 0 nmos W=0.8u L=45n
+MnB151 B15n db 0 0 nmos W=0.8u L=45n
+CA15 a15 0 1e-13
+CB15 b15 0 1e-13
+MnGA15 a15 sh ra 0 nmos W=0.8u L=45n
+MpGA15 a15 shb ra vdd pmos W=0.8u L=45n
+MnGB15 b15 sh rb 0 nmos W=0.8u L=45n
+MpGB15 b15 shb rb vdd pmos W=0.8u L=45n
+MpA161 A16p da vdd vdd pmos W=1.6u L=45n
+MpA162 a16 enb A16p vdd pmos W=1.6u L=45n
+MnA162 a16 en A16n 0 nmos W=0.8u L=45n
+MnA161 A16n da 0 0 nmos W=0.8u L=45n
+MpB161 B16p db vdd vdd pmos W=1.6u L=45n
+MpB162 b16 enb B16p vdd pmos W=1.6u L=45n
+MnB162 b16 en B16n 0 nmos W=0.8u L=45n
+MnB161 B16n db 0 0 nmos W=0.8u L=45n
+CA16 a16 0 1e-13
+CB16 b16 0 1e-13
+MnGA16 a16 sh ra 0 nmos W=0.8u L=45n
+MpGA16 a16 shb ra vdd pmos W=0.8u L=45n
+MnGB16 b16 sh rb 0 nmos W=0.8u L=45n
+MpGB16 b16 shb rb vdd pmos W=0.8u L=45n
+MpA171 A17p da vdd vdd pmos W=1.6u L=45n
+MpA172 a17 enb A17p vdd pmos W=1.6u L=45n
+MnA172 a17 en A17n 0 nmos W=0.8u L=45n
+MnA171 A17n da 0 0 nmos W=0.8u L=45n
+MpB171 B17p db vdd vdd pmos W=1.6u L=45n
+MpB172 b17 enb B17p vdd pmos W=1.6u L=45n
+MnB172 b17 en B17n 0 nmos W=0.8u L=45n
+MnB171 B17n db 0 0 nmos W=0.8u L=45n
+CA17 a17 0 1e-13
+CB17 b17 0 1e-13
+MnGA17 a17 sh ra 0 nmos W=0.8u L=45n
+MpGA17 a17 shb ra vdd pmos W=0.8u L=45n
+MnGB17 b17 sh rb 0 nmos W=0.8u L=45n
+MpGB17 b17 shb rb vdd pmos W=0.8u L=45n
+MpA181 A18p da vdd vdd pmos W=1.6u L=45n
+MpA182 a18 enb A18p vdd pmos W=1.6u L=45n
+MnA182 a18 en A18n 0 nmos W=0.8u L=45n
+MnA181 A18n da 0 0 nmos W=0.8u L=45n
+MpB181 B18p db vdd vdd pmos W=1.6u L=45n
+MpB182 b18 enb B18p vdd pmos W=1.6u L=45n
+MnB182 b18 en B18n 0 nmos W=0.8u L=45n
+MnB181 B18n db 0 0 nmos W=0.8u L=45n
+CA18 a18 0 1e-13
+CB18 b18 0 1e-13
+MnGA18 a18 sh ra 0 nmos W=0.8u L=45n
+MpGA18 a18 shb ra vdd pmos W=0.8u L=45n
+MnGB18 b18 sh rb 0 nmos W=0.8u L=45n
+MpGB18 b18 shb rb vdd pmos W=0.8u L=45n
+MpA191 A19p da vdd vdd pmos W=1.6u L=45n
+MpA192 a19 enb A19p vdd pmos W=1.6u L=45n
+MnA192 a19 en A19n 0 nmos W=0.8u L=45n
+MnA191 A19n da 0 0 nmos W=0.8u L=45n
+MpB191 B19p db vdd vdd pmos W=1.6u L=45n
+MpB192 b19 enb B19p vdd pmos W=1.6u L=45n
+MnB192 b19 en B19n 0 nmos W=0.8u L=45n
+MnB191 B19n db 0 0 nmos W=0.8u L=45n
+CA19 a19 0 1e-13
+CB19 b19 0 1e-13
+MnGA19 a19 sh ra 0 nmos W=0.8u L=45n
+MpGA19 a19 shb ra vdd pmos W=0.8u L=45n
+MnGB19 b19 sh rb 0 nmos W=0.8u L=45n
+MpGB19 b19 shb rb vdd pmos W=0.8u L=45n
+MpA201 A20p da vdd vdd pmos W=1.6u L=45n
+MpA202 a20 enb A20p vdd pmos W=1.6u L=45n
+MnA202 a20 en A20n 0 nmos W=0.8u L=45n
+MnA201 A20n da 0 0 nmos W=0.8u L=45n
+MpB201 B20p db vdd vdd pmos W=1.6u L=45n
+MpB202 b20 enb B20p vdd pmos W=1.6u L=45n
+MnB202 b20 en B20n 0 nmos W=0.8u L=45n
+MnB201 B20n db 0 0 nmos W=0.8u L=45n
+CA20 a20 0 1e-13
+CB20 b20 0 1e-13
+MnGA20 a20 sh ra 0 nmos W=0.8u L=45n
+MpGA20 a20 shb ra vdd pmos W=0.8u L=45n
+MnGB20 b20 sh rb 0 nmos W=0.8u L=45n
+MpGB20 b20 shb rb vdd pmos W=0.8u L=45n
+MpA211 A21p da vdd vdd pmos W=1.6u L=45n
+MpA212 a21 enb A21p vdd pmos W=1.6u L=45n
+MnA212 a21 en A21n 0 nmos W=0.8u L=45n
+MnA211 A21n da 0 0 nmos W=0.8u L=45n
+MpB211 B21p db vdd vdd pmos W=1.6u L=45n
+MpB212 b21 enb B21p vdd pmos W=1.6u L=45n
+MnB212 b21 en B21n 0 nmos W=0.8u L=45n
+MnB211 B21n db 0 0 nmos W=0.8u L=45n
+CA21 a21 0 1e-13
+CB21 b21 0 1e-13
+MnGA21 a21 sh ra 0 nmos W=0.8u L=45n
+MpGA21 a21 shb ra vdd pmos W=0.8u L=45n
+MnGB21 b21 sh rb 0 nmos W=0.8u L=45n
+MpGB21 b21 shb rb vdd pmos W=0.8u L=45n
+MpA221 A22p da vdd vdd pmos W=1.6u L=45n
+MpA222 a22 enb A22p vdd pmos W=1.6u L=45n
+MnA222 a22 en A22n 0 nmos W=0.8u L=45n
+MnA221 A22n da 0 0 nmos W=0.8u L=45n
+MpB221 B22p db vdd vdd pmos W=1.6u L=45n
+MpB222 b22 enb B22p vdd pmos W=1.6u L=45n
+MnB222 b22 en B22n 0 nmos W=0.8u L=45n
+MnB221 B22n db 0 0 nmos W=0.8u L=45n
+CA22 a22 0 1e-13
+CB22 b22 0 1e-13
+MnGA22 a22 sh ra 0 nmos W=0.8u L=45n
+MpGA22 a22 shb ra vdd pmos W=0.8u L=45n
+MnGB22 b22 sh rb 0 nmos W=0.8u L=45n
+MpGB22 b22 shb rb vdd pmos W=0.8u L=45n
+MpA231 A23p da vdd vdd pmos W=1.6u L=45n
+MpA232 a23 enb A23p vdd pmos W=1.6u L=45n
+MnA232 a23 en A23n 0 nmos W=0.8u L=45n
+MnA231 A23n da 0 0 nmos W=0.8u L=45n
+MpB231 B23p db vdd vdd pmos W=1.6u L=45n
+MpB232 b23 enb B23p vdd pmos W=1.6u L=45n
+MnB232 b23 en B23n 0 nmos W=0.8u L=45n
+MnB231 B23n db 0 0 nmos W=0.8u L=45n
+CA23 a23 0 1e-13
+CB23 b23 0 1e-13
+MnGA23 a23 sh ra 0 nmos W=0.8u L=45n
+MpGA23 a23 shb ra vdd pmos W=0.8u L=45n
+MnGB23 b23 sh rb 0 nmos W=0.8u L=45n
+MpGB23 b23 shb rb vdd pmos W=0.8u L=45n
+MpA241 A24p da vdd vdd pmos W=1.6u L=45n
+MpA242 a24 enb A24p vdd pmos W=1.6u L=45n
+MnA242 a24 en A24n 0 nmos W=0.8u L=45n
+MnA241 A24n da 0 0 nmos W=0.8u L=45n
+MpB241 B24p db vdd vdd pmos W=1.6u L=45n
+MpB242 b24 enb B24p vdd pmos W=1.6u L=45n
+MnB242 b24 en B24n 0 nmos W=0.8u L=45n
+MnB241 B24n db 0 0 nmos W=0.8u L=45n
+CA24 a24 0 1e-13
+CB24 b24 0 1e-13
+MnGA24 a24 sh ra 0 nmos W=0.8u L=45n
+MpGA24 a24 shb ra vdd pmos W=0.8u L=45n
+MnGB24 b24 sh rb 0 nmos W=0.8u L=45n
+MpGB24 b24 shb rb vdd pmos W=0.8u L=45n
+MpA251 A25p da vdd vdd pmos W=1.6u L=45n
+MpA252 a25 enb A25p vdd pmos W=1.6u L=45n
+MnA252 a25 en A25n 0 nmos W=0.8u L=45n
+MnA251 A25n da 0 0 nmos W=0.8u L=45n
+MpB251 B25p db vdd vdd pmos W=1.6u L=45n
+MpB252 b25 enb B25p vdd pmos W=1.6u L=45n
+MnB252 b25 en B25n 0 nmos W=0.8u L=45n
+MnB251 B25n db 0 0 nmos W=0.8u L=45n
+CA25 a25 0 1e-13
+CB25 b25 0 1e-13
+MnGA25 a25 sh ra 0 nmos W=0.8u L=45n
+MpGA25 a25 shb ra vdd pmos W=0.8u L=45n
+MnGB25 b25 sh rb 0 nmos W=0.8u L=45n
+MpGB25 b25 shb rb vdd pmos W=0.8u L=45n
+MpA261 A26p da vdd vdd pmos W=1.6u L=45n
+MpA262 a26 enb A26p vdd pmos W=1.6u L=45n
+MnA262 a26 en A26n 0 nmos W=0.8u L=45n
+MnA261 A26n da 0 0 nmos W=0.8u L=45n
+MpB261 B26p db vdd vdd pmos W=1.6u L=45n
+MpB262 b26 enb B26p vdd pmos W=1.6u L=45n
+MnB262 b26 en B26n 0 nmos W=0.8u L=45n
+MnB261 B26n db 0 0 nmos W=0.8u L=45n
+CA26 a26 0 1e-13
+CB26 b26 0 1e-13
+MnGA26 a26 sh ra 0 nmos W=0.8u L=45n
+MpGA26 a26 shb ra vdd pmos W=0.8u L=45n
+MnGB26 b26 sh rb 0 nmos W=0.8u L=45n
+MpGB26 b26 shb rb vdd pmos W=0.8u L=45n
+MpA271 A27p da vdd vdd pmos W=1.6u L=45n
+MpA272 a27 enb A27p vdd pmos W=1.6u L=45n
+MnA272 a27 en A27n 0 nmos W=0.8u L=45n
+MnA271 A27n da 0 0 nmos W=0.8u L=45n
+MpB271 B27p db vdd vdd pmos W=1.6u L=45n
+MpB272 b27 enb B27p vdd pmos W=1.6u L=45n
+MnB272 b27 en B27n 0 nmos W=0.8u L=45n
+MnB271 B27n db 0 0 nmos W=0.8u L=45n
+CA27 a27 0 1e-13
+CB27 b27 0 1e-13
+MnGA27 a27 sh ra 0 nmos W=0.8u L=45n
+MpGA27 a27 shb ra vdd pmos W=0.8u L=45n
+MnGB27 b27 sh rb 0 nmos W=0.8u L=45n
+MpGB27 b27 shb rb vdd pmos W=0.8u L=45n
+MpA281 A28p da vdd vdd pmos W=1.6u L=45n
+MpA282 a28 enb A28p vdd pmos W=1.6u L=45n
+MnA282 a28 en A28n 0 nmos W=0.8u L=45n
+MnA281 A28n da 0 0 nmos W=0.8u L=45n
+MpB281 B28p db vdd vdd pmos W=1.6u L=45n
+MpB282 b28 enb B28p vdd pmos W=1.6u L=45n
+MnB282 b28 en B28n 0 nmos W=0.8u L=45n
+MnB281 B28n db 0 0 nmos W=0.8u L=45n
+CA28 a28 0 1e-13
+CB28 b28 0 1e-13
+MnGA28 a28 sh ra 0 nmos W=0.8u L=45n
+MpGA28 a28 shb ra vdd pmos W=0.8u L=45n
+MnGB28 b28 sh rb 0 nmos W=0.8u L=45n
+MpGB28 b28 shb rb vdd pmos W=0.8u L=45n
+MpA291 A29p da vdd vdd pmos W=1.6u L=45n
+MpA292 a29 enb A29p vdd pmos W=1.6u L=45n
+MnA292 a29 en A29n 0 nmos W=0.8u L=45n
+MnA291 A29n da 0 0 nmos W=0.8u L=45n
+MpB291 B29p db vdd vdd pmos W=1.6u L=45n
+MpB292 b29 enb B29p vdd pmos W=1.6u L=45n
+MnB292 b29 en B29n 0 nmos W=0.8u L=45n
+MnB291 B29n db 0 0 nmos W=0.8u L=45n
+CA29 a29 0 1e-13
+CB29 b29 0 1e-13
+MnGA29 a29 sh ra 0 nmos W=0.8u L=45n
+MpGA29 a29 shb ra vdd pmos W=0.8u L=45n
+MnGB29 b29 sh rb 0 nmos W=0.8u L=45n
+MpGB29 b29 shb rb vdd pmos W=0.8u L=45n
+MpA301 A30p da vdd vdd pmos W=1.6u L=45n
+MpA302 a30 enb A30p vdd pmos W=1.6u L=45n
+MnA302 a30 en A30n 0 nmos W=0.8u L=45n
+MnA301 A30n da 0 0 nmos W=0.8u L=45n
+MpB301 B30p db vdd vdd pmos W=1.6u L=45n
+MpB302 b30 enb B30p vdd pmos W=1.6u L=45n
+MnB302 b30 en B30n 0 nmos W=0.8u L=45n
+MnB301 B30n db 0 0 nmos W=0.8u L=45n
+CA30 a30 0 1e-13
+CB30 b30 0 1e-13
+MnGA30 a30 sh ra 0 nmos W=0.8u L=45n
+MpGA30 a30 shb ra vdd pmos W=0.8u L=45n
+MnGB30 b30 sh rb 0 nmos W=0.8u L=45n
+MpGB30 b30 shb rb vdd pmos W=0.8u L=45n
+MpA311 A31p da vdd vdd pmos W=1.6u L=45n
+MpA312 a31 enb A31p vdd pmos W=1.6u L=45n
+MnA312 a31 en A31n 0 nmos W=0.8u L=45n
+MnA311 A31n da 0 0 nmos W=0.8u L=45n
+MpB311 B31p db vdd vdd pmos W=1.6u L=45n
+MpB312 b31 enb B31p vdd pmos W=1.6u L=45n
+MnB312 b31 en B31n 0 nmos W=0.8u L=45n
+MnB311 B31n db 0 0 nmos W=0.8u L=45n
+CA31 a31 0 1e-13
+CB31 b31 0 1e-13
+MnGA31 a31 sh ra 0 nmos W=0.8u L=45n
+MpGA31 a31 shb ra vdd pmos W=0.8u L=45n
+MnGB31 b31 sh rb 0 nmos W=0.8u L=45n
+MpGB31 b31 shb rb vdd pmos W=0.8u L=45n
+Cra ra 0 1f
+Crb rb 0 1f
+Rshort ra rb 1
+.tran 1e-12 2.8000000000000003e-08
+.control
+set noaskquit
+run
+let pv = -v(vdd)*i(vdd)
+meas tran evdd integ pv from=1.2000000000000002e-08 to=2.8000000000000003e-08
+let pc = -v(vctl)*i(vctl)
+meas tran ectl integ pc from=1.2000000000000002e-08 to=2.8000000000000003e-08
+let ex = 0
+print ex
+meas tran amax max v(a0) from=1.2000000000000002e-08 to=2.8000000000000003e-08
+meas tran amin min v(a0) from=1.2000000000000002e-08 to=2.8000000000000003e-08
+meas tran bmax max v(b0) from=1.2000000000000002e-08 to=2.8000000000000003e-08
+meas tran bmin min v(b0) from=1.2000000000000002e-08 to=2.8000000000000003e-08
+meas tran ash find v(a0) at=1.2498e-08
+meas tran bsh find v(b0) at=1.2498e-08
+.endc
+.end

@@ -79,6 +79,72 @@ A heavier setting (the old Test 3 drift style) ran 1 minute per mode, back to ba
 
 Raw data: `3-fpga-big/results/` (summary.txt, summary.json, windows.csv, calibration.json, run_info.json).
 
+## Test 5 — The chain idea (circuit simulation, Nov 28, 2026)
+
+Kevin's idea: instead of every switch dumping its charge away, pass it down
+the line into the next switch, so the same bit of power keeps getting reused.
+His harvest net would scoop up the splash lost in the handoff — in the test
+the net is a small coil between the switches.
+
+This ran in a circuit simulator (ngspice, free) on a model of real transistors,
+not on a real chip. The AWS card can't test this: its switches are built in
+and can't be rewired to pass charge along. 8 Black/White pairs, 250 MHz
+(same speed as the F2 card), plus 100 MHz and 50 MHz checks.
+
+### Big load (each switch driving a long wire, 100 fF)
+
+| Version | Heat vs normal |
+|---|---|
+| Normal | — |
+| Checkerboard | same as normal |
+| Chain (pour straight into the next switch) | **26% less heat** |
+| Chain + coil net | **46% less heat** |
+
+At 100 MHz the coil version cut heat 49%; at 200 fF load and 100 MHz, 61%.
+
+### Small load (each switch driving a tiny local switch, 10 fF)
+
+| Version | Heat vs normal |
+|---|---|
+| Chain | **about twice the heat (+104%)** |
+| Chain + coil net | **+81%** |
+
+The extra little gates that do the pouring have to flip too. On a big switch
+that cost is small next to what it saves. On a tiny switch it costs more
+than it saves.
+
+### How big a switch has to be before the chain starts winning
+
+Load per switch swept from 5 to 300 fF:
+
+| Version | Break-even load (250 MHz) | Break-even load (100 MHz) |
+|---|---|---|
+| Chain (direct pour) | ~45 fF | ~49 fF |
+| Chain + coil net | **~26 fF** | ~28 fF |
+
+26 fF is about a wire 130 µm long crossing the chip. An ordinary logic gate
+drives about 1–5 fF, far below break-even, so the chain makes ordinary
+logic hotter. The chain pays off on big lines: long wires and buses, clock
+lines, memory lines, and pins to the outside world. Sharing one helper
+across more boxes barely moved the number (32 pairs: ~25 fF) — the cost is
+the pouring gate at every single switch, and sharing can't remove that.
+
+A coil for every box would be too big to fit on a chip. One shared coil for
+a whole bank of boxes does fit, and real processors already use that trick
+(resonant clocking).
+
+**What this means:** use normal switches for the thinking parts, and the
+chain plus the coil net on the big power-hungry lines. Those lines are a big
+share of a chip's heat.
+
+**Limits:** this is a computer model of one transistor type at room
+temperature, not a real chip. It needs a custom chip to build for real —
+an FPGA can't do it.
+
+Raw data and code: `4-chain-sim/` (README.md with every table, chain_sim.py,
+sweep_breakeven.py, results.json, results_breakeven.json, netlists/).
+Transistor model: PTM 45 nm High-Performance (Arizona State University Predictive Technology Model).
+
 ## Where the data is
 
 | Folder | What's in it |
@@ -86,5 +152,6 @@ Raw data: `3-fpga-big/results/` (summary.txt, summary.json, windows.csv, calibra
 | `1-simulation/` | Test 1 code and full results (summary, every repeat, time series) |
 | `2-fpga-small/` | Tests 2 and 3: chip logic, test benches, results, F2 build and heat scripts, design write-up |
 | `3-fpga-big/` | Test 4: chip logic, surge readers, test program, scripts, local checks, and results |
+| `4-chain-sim/` | Test 5: chain circuit simulation (ngspice netlists, scripts, results) |
 
 AWS account details are replaced with placeholders like `YOUR-S3-BUCKET`.

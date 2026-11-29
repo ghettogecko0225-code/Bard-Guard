@@ -1,0 +1,72 @@
+* Bard Guard chain sim v5 f=100MHz
+.include ../models/PTM45nm_HP.sp
+.option nomod
+.param vdd=1.0
+Vdd vdd 0 1.0
+Vctl vctl 0 1.0
+Vpa pa 0 PULSE(0 1.0 0 2e-09 2e-09 3e-09 1e-08)
+Vpb pb 0 PULSE(1.0 0 0 2e-09 2e-09 3e-09 1e-08)
+MnGA0 a0 vdd pa 0 nmos W=1.6u L=45n
+MpGA0 a0 0 pa vdd pmos W=1.6u L=45n
+MnGB0 b0 vdd pb 0 nmos W=1.6u L=45n
+MpGB0 b0 0 pb vdd pmos W=1.6u L=45n
+CA0 a0 0 1e-14
+CB0 b0 0 1e-14
+MnGA1 a1 vdd pa 0 nmos W=1.6u L=45n
+MpGA1 a1 0 pa vdd pmos W=1.6u L=45n
+MnGB1 b1 vdd pb 0 nmos W=1.6u L=45n
+MpGB1 b1 0 pb vdd pmos W=1.6u L=45n
+CA1 a1 0 1e-14
+CB1 b1 0 1e-14
+MnGA2 a2 vdd pa 0 nmos W=1.6u L=45n
+MpGA2 a2 0 pa vdd pmos W=1.6u L=45n
+MnGB2 b2 vdd pb 0 nmos W=1.6u L=45n
+MpGB2 b2 0 pb vdd pmos W=1.6u L=45n
+CA2 a2 0 1e-14
+CB2 b2 0 1e-14
+MnGA3 a3 vdd pa 0 nmos W=1.6u L=45n
+MpGA3 a3 0 pa vdd pmos W=1.6u L=45n
+MnGB3 b3 vdd pb 0 nmos W=1.6u L=45n
+MpGB3 b3 0 pb vdd pmos W=1.6u L=45n
+CA3 a3 0 1e-14
+CB3 b3 0 1e-14
+MnGA4 a4 vdd pa 0 nmos W=1.6u L=45n
+MpGA4 a4 0 pa vdd pmos W=1.6u L=45n
+MnGB4 b4 vdd pb 0 nmos W=1.6u L=45n
+MpGB4 b4 0 pb vdd pmos W=1.6u L=45n
+CA4 a4 0 1e-14
+CB4 b4 0 1e-14
+MnGA5 a5 vdd pa 0 nmos W=1.6u L=45n
+MpGA5 a5 0 pa vdd pmos W=1.6u L=45n
+MnGB5 b5 vdd pb 0 nmos W=1.6u L=45n
+MpGB5 b5 0 pb vdd pmos W=1.6u L=45n
+CA5 a5 0 1e-14
+CB5 b5 0 1e-14
+MnGA6 a6 vdd pa 0 nmos W=1.6u L=45n
+MpGA6 a6 0 pa vdd pmos W=1.6u L=45n
+MnGB6 b6 vdd pb 0 nmos W=1.6u L=45n
+MpGB6 b6 0 pb vdd pmos W=1.6u L=45n
+CA6 a6 0 1e-14
+CB6 b6 0 1e-14
+MnGA7 a7 vdd pa 0 nmos W=1.6u L=45n
+MpGA7 a7 0 pa vdd pmos W=1.6u L=45n
+MnGB7 b7 vdd pb 0 nmos W=1.6u L=45n
+MpGB7 b7 0 pb vdd pmos W=1.6u L=45n
+CA7 a7 0 1e-14
+CB7 b7 0 1e-14
+.tran 2.5000000000000003e-12 7e-08
+.control
+set noaskquit
+run
+let pv = -v(vdd)*i(vdd)
+meas tran evdd integ pv from=3.0000000000000004e-08 to=7e-08
+let pc = -v(vctl)*i(vctl)
+meas tran ectl integ pc from=3.0000000000000004e-08 to=7e-08
+let px = -v(pa)*i(vpa) + -v(pb)*i(vpb)
+meas tran ex integ px from=3.0000000000000004e-08 to=7e-08
+meas tran amax max v(a0) from=3.0000000000000004e-08 to=7e-08
+meas tran amin min v(a0) from=3.0000000000000004e-08 to=7e-08
+meas tran bmax max v(b0) from=3.0000000000000004e-08 to=7e-08
+meas tran bmin min v(b0) from=3.0000000000000004e-08 to=7e-08
+.endc
+.end

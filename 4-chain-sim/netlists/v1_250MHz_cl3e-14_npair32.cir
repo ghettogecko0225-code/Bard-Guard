@@ -1,0 +1,224 @@
+* Bard Guard chain sim v1 f=250MHz
+.include ../models/PTM45nm_HP.sp
+.option nomod
+.param vdd=1.0
+Vdd vdd 0 1.0
+Vctl vctl 0 1.0
+Vca ca_i 0 PULSE(0 1.0 0 2.0000000000000002e-11 2.0000000000000002e-11 1.98e-09 4e-09)
+Vcb cb_i 0 PULSE(0 1.0 0 2.0000000000000002e-11 2.0000000000000002e-11 1.98e-09 4e-09)
+MpBAa BAm ca_i vctl vctl pmos W=6.4u L=45n
+MnBAa BAm ca_i 0 0 nmos W=3.2u L=45n
+MpBAb ca BAm vctl vctl pmos W=12.8u L=45n
+MnBAb ca BAm 0 0 nmos W=6.4u L=45n
+MpBBa BBm cb_i vctl vctl pmos W=6.4u L=45n
+MnBBa BBm cb_i 0 0 nmos W=3.2u L=45n
+MpBBb cb BBm vctl vctl pmos W=12.8u L=45n
+MnBBb cb BBm 0 0 nmos W=6.4u L=45n
+MpA0 a0 ca vdd vdd pmos W=0.8u L=45n
+MnA0 a0 ca 0 0 nmos W=0.4u L=45n
+MpB0 b0 cb vdd vdd pmos W=0.8u L=45n
+MnB0 b0 cb 0 0 nmos W=0.4u L=45n
+CA0 a0 0 3.0000000000000005e-14
+CB0 b0 0 3.0000000000000005e-14
+MpA1 a1 ca vdd vdd pmos W=0.8u L=45n
+MnA1 a1 ca 0 0 nmos W=0.4u L=45n
+MpB1 b1 cb vdd vdd pmos W=0.8u L=45n
+MnB1 b1 cb 0 0 nmos W=0.4u L=45n
+CA1 a1 0 3.0000000000000005e-14
+CB1 b1 0 3.0000000000000005e-14
+MpA2 a2 ca vdd vdd pmos W=0.8u L=45n
+MnA2 a2 ca 0 0 nmos W=0.4u L=45n
+MpB2 b2 cb vdd vdd pmos W=0.8u L=45n
+MnB2 b2 cb 0 0 nmos W=0.4u L=45n
+CA2 a2 0 3.0000000000000005e-14
+CB2 b2 0 3.0000000000000005e-14
+MpA3 a3 ca vdd vdd pmos W=0.8u L=45n
+MnA3 a3 ca 0 0 nmos W=0.4u L=45n
+MpB3 b3 cb vdd vdd pmos W=0.8u L=45n
+MnB3 b3 cb 0 0 nmos W=0.4u L=45n
+CA3 a3 0 3.0000000000000005e-14
+CB3 b3 0 3.0000000000000005e-14
+MpA4 a4 ca vdd vdd pmos W=0.8u L=45n
+MnA4 a4 ca 0 0 nmos W=0.4u L=45n
+MpB4 b4 cb vdd vdd pmos W=0.8u L=45n
+MnB4 b4 cb 0 0 nmos W=0.4u L=45n
+CA4 a4 0 3.0000000000000005e-14
+CB4 b4 0 3.0000000000000005e-14
+MpA5 a5 ca vdd vdd pmos W=0.8u L=45n
+MnA5 a5 ca 0 0 nmos W=0.4u L=45n
+MpB5 b5 cb vdd vdd pmos W=0.8u L=45n
+MnB5 b5 cb 0 0 nmos W=0.4u L=45n
+CA5 a5 0 3.0000000000000005e-14
+CB5 b5 0 3.0000000000000005e-14
+MpA6 a6 ca vdd vdd pmos W=0.8u L=45n
+MnA6 a6 ca 0 0 nmos W=0.4u L=45n
+MpB6 b6 cb vdd vdd pmos W=0.8u L=45n
+MnB6 b6 cb 0 0 nmos W=0.4u L=45n
+CA6 a6 0 3.0000000000000005e-14
+CB6 b6 0 3.0000000000000005e-14
+MpA7 a7 ca vdd vdd pmos W=0.8u L=45n
+MnA7 a7 ca 0 0 nmos W=0.4u L=45n
+MpB7 b7 cb vdd vdd pmos W=0.8u L=45n
+MnB7 b7 cb 0 0 nmos W=0.4u L=45n
+CA7 a7 0 3.0000000000000005e-14
+CB7 b7 0 3.0000000000000005e-14
+MpA8 a8 ca vdd vdd pmos W=0.8u L=45n
+MnA8 a8 ca 0 0 nmos W=0.4u L=45n
+MpB8 b8 cb vdd vdd pmos W=0.8u L=45n
+MnB8 b8 cb 0 0 nmos W=0.4u L=45n
+CA8 a8 0 3.0000000000000005e-14
+CB8 b8 0 3.0000000000000005e-14
+MpA9 a9 ca vdd vdd pmos W=0.8u L=45n
+MnA9 a9 ca 0 0 nmos W=0.4u L=45n
+MpB9 b9 cb vdd vdd pmos W=0.8u L=45n
+MnB9 b9 cb 0 0 nmos W=0.4u L=45n
+CA9 a9 0 3.0000000000000005e-14
+CB9 b9 0 3.0000000000000005e-14
+MpA10 a10 ca vdd vdd pmos W=0.8u L=45n
+MnA10 a10 ca 0 0 nmos W=0.4u L=45n
+MpB10 b10 cb vdd vdd pmos W=0.8u L=45n
+MnB10 b10 cb 0 0 nmos W=0.4u L=45n
+CA10 a10 0 3.0000000000000005e-14
+CB10 b10 0 3.0000000000000005e-14
+MpA11 a11 ca vdd vdd pmos W=0.8u L=45n
+MnA11 a11 ca 0 0 nmos W=0.4u L=45n
+MpB11 b11 cb vdd vdd pmos W=0.8u L=45n
+MnB11 b11 cb 0 0 nmos W=0.4u L=45n
+CA11 a11 0 3.0000000000000005e-14
+CB11 b11 0 3.0000000000000005e-14
+MpA12 a12 ca vdd vdd pmos W=0.8u L=45n
+MnA12 a12 ca 0 0 nmos W=0.4u L=45n
+MpB12 b12 cb vdd vdd pmos W=0.8u L=45n
+MnB12 b12 cb 0 0 nmos W=0.4u L=45n
+CA12 a12 0 3.0000000000000005e-14
+CB12 b12 0 3.0000000000000005e-14
+MpA13 a13 ca vdd vdd pmos W=0.8u L=45n
+MnA13 a13 ca 0 0 nmos W=0.4u L=45n
+MpB13 b13 cb vdd vdd pmos W=0.8u L=45n
+MnB13 b13 cb 0 0 nmos W=0.4u L=45n
+CA13 a13 0 3.0000000000000005e-14
+CB13 b13 0 3.0000000000000005e-14
+MpA14 a14 ca vdd vdd pmos W=0.8u L=45n
+MnA14 a14 ca 0 0 nmos W=0.4u L=45n
+MpB14 b14 cb vdd vdd pmos W=0.8u L=45n
+MnB14 b14 cb 0 0 nmos W=0.4u L=45n
+CA14 a14 0 3.0000000000000005e-14
+CB14 b14 0 3.0000000000000005e-14
+MpA15 a15 ca vdd vdd pmos W=0.8u L=45n
+MnA15 a15 ca 0 0 nmos W=0.4u L=45n
+MpB15 b15 cb vdd vdd pmos W=0.8u L=45n
+MnB15 b15 cb 0 0 nmos W=0.4u L=45n
+CA15 a15 0 3.0000000000000005e-14
+CB15 b15 0 3.0000000000000005e-14
+MpA16 a16 ca vdd vdd pmos W=0.8u L=45n
+MnA16 a16 ca 0 0 nmos W=0.4u L=45n
+MpB16 b16 cb vdd vdd pmos W=0.8u L=45n
+MnB16 b16 cb 0 0 nmos W=0.4u L=45n
+CA16 a16 0 3.0000000000000005e-14
+CB16 b16 0 3.0000000000000005e-14
+MpA17 a17 ca vdd vdd pmos W=0.8u L=45n
+MnA17 a17 ca 0 0 nmos W=0.4u L=45n
+MpB17 b17 cb vdd vdd pmos W=0.8u L=45n
+MnB17 b17 cb 0 0 nmos W=0.4u L=45n
+CA17 a17 0 3.0000000000000005e-14
+CB17 b17 0 3.0000000000000005e-14
+MpA18 a18 ca vdd vdd pmos W=0.8u L=45n
+MnA18 a18 ca 0 0 nmos W=0.4u L=45n
+MpB18 b18 cb vdd vdd pmos W=0.8u L=45n
+MnB18 b18 cb 0 0 nmos W=0.4u L=45n
+CA18 a18 0 3.0000000000000005e-14
+CB18 b18 0 3.0000000000000005e-14
+MpA19 a19 ca vdd vdd pmos W=0.8u L=45n
+MnA19 a19 ca 0 0 nmos W=0.4u L=45n
+MpB19 b19 cb vdd vdd pmos W=0.8u L=45n
+MnB19 b19 cb 0 0 nmos W=0.4u L=45n
+CA19 a19 0 3.0000000000000005e-14
+CB19 b19 0 3.0000000000000005e-14
+MpA20 a20 ca vdd vdd pmos W=0.8u L=45n
+MnA20 a20 ca 0 0 nmos W=0.4u L=45n
+MpB20 b20 cb vdd vdd pmos W=0.8u L=45n
+MnB20 b20 cb 0 0 nmos W=0.4u L=45n
+CA20 a20 0 3.0000000000000005e-14
+CB20 b20 0 3.0000000000000005e-14
+MpA21 a21 ca vdd vdd pmos W=0.8u L=45n
+MnA21 a21 ca 0 0 nmos W=0.4u L=45n
+MpB21 b21 cb vdd vdd pmos W=0.8u L=45n
+MnB21 b21 cb 0 0 nmos W=0.4u L=45n
+CA21 a21 0 3.0000000000000005e-14
+CB21 b21 0 3.0000000000000005e-14
+MpA22 a22 ca vdd vdd pmos W=0.8u L=45n
+MnA22 a22 ca 0 0 nmos W=0.4u L=45n
+MpB22 b22 cb vdd vdd pmos W=0.8u L=45n
+MnB22 b22 cb 0 0 nmos W=0.4u L=45n
+CA22 a22 0 3.0000000000000005e-14
+CB22 b22 0 3.0000000000000005e-14
+MpA23 a23 ca vdd vdd pmos W=0.8u L=45n
+MnA23 a23 ca 0 0 nmos W=0.4u L=45n
+MpB23 b23 cb vdd vdd pmos W=0.8u L=45n
+MnB23 b23 cb 0 0 nmos W=0.4u L=45n
+CA23 a23 0 3.0000000000000005e-14
+CB23 b23 0 3.0000000000000005e-14
+MpA24 a24 ca vdd vdd pmos W=0.8u L=45n
+MnA24 a24 ca 0 0 nmos W=0.4u L=45n
+MpB24 b24 cb vdd vdd pmos W=0.8u L=45n
+MnB24 b24 cb 0 0 nmos W=0.4u L=45n
+CA24 a24 0 3.0000000000000005e-14
+CB24 b24 0 3.0000000000000005e-14
+MpA25 a25 ca vdd vdd pmos W=0.8u L=45n
+MnA25 a25 ca 0 0 nmos W=0.4u L=45n
+MpB25 b25 cb vdd vdd pmos W=0.8u L=45n
+MnB25 b25 cb 0 0 nmos W=0.4u L=45n
+CA25 a25 0 3.0000000000000005e-14
+CB25 b25 0 3.0000000000000005e-14
+MpA26 a26 ca vdd vdd pmos W=0.8u L=45n
+MnA26 a26 ca 0 0 nmos W=0.4u L=45n
+MpB26 b26 cb vdd vdd pmos W=0.8u L=45n
+MnB26 b26 cb 0 0 nmos W=0.4u L=45n
+CA26 a26 0 3.0000000000000005e-14
+CB26 b26 0 3.0000000000000005e-14
+MpA27 a27 ca vdd vdd pmos W=0.8u L=45n
+MnA27 a27 ca 0 0 nmos W=0.4u L=45n
+MpB27 b27 cb vdd vdd pmos W=0.8u L=45n
+MnB27 b27 cb 0 0 nmos W=0.4u L=45n
+CA27 a27 0 3.0000000000000005e-14
+CB27 b27 0 3.0000000000000005e-14
+MpA28 a28 ca vdd vdd pmos W=0.8u L=45n
+MnA28 a28 ca 0 0 nmos W=0.4u L=45n
+MpB28 b28 cb vdd vdd pmos W=0.8u L=45n
+MnB28 b28 cb 0 0 nmos W=0.4u L=45n
+CA28 a28 0 3.0000000000000005e-14
+CB28 b28 0 3.0000000000000005e-14
+MpA29 a29 ca vdd vdd pmos W=0.8u L=45n
+MnA29 a29 ca 0 0 nmos W=0.4u L=45n
+MpB29 b29 cb vdd vdd pmos W=0.8u L=45n
+MnB29 b29 cb 0 0 nmos W=0.4u L=45n
+CA29 a29 0 3.0000000000000005e-14
+CB29 b29 0 3.0000000000000005e-14
+MpA30 a30 ca vdd vdd pmos W=0.8u L=45n
+MnA30 a30 ca 0 0 nmos W=0.4u L=45n
+MpB30 b30 cb vdd vdd pmos W=0.8u L=45n
+MnB30 b30 cb 0 0 nmos W=0.4u L=45n
+CA30 a30 0 3.0000000000000005e-14
+CB30 b30 0 3.0000000000000005e-14
+MpA31 a31 ca vdd vdd pmos W=0.8u L=45n
+MnA31 a31 ca 0 0 nmos W=0.4u L=45n
+MpB31 b31 cb vdd vdd pmos W=0.8u L=45n
+MnB31 b31 cb 0 0 nmos W=0.4u L=45n
+CA31 a31 0 3.0000000000000005e-14
+CB31 b31 0 3.0000000000000005e-14
+.tran 1e-12 2.8000000000000003e-08
+.control
+set noaskquit
+run
+let pv = -v(vdd)*i(vdd)
+meas tran evdd integ pv from=1.2000000000000002e-08 to=2.8000000000000003e-08
+let pc = -v(vctl)*i(vctl)
+meas tran ectl integ pc from=1.2000000000000002e-08 to=2.8000000000000003e-08
+let ex = 0
+print ex
+meas tran amax max v(a0) from=1.2000000000000002e-08 to=2.8000000000000003e-08
+meas tran amin min v(a0) from=1.2000000000000002e-08 to=2.8000000000000003e-08
+meas tran bmax max v(b0) from=1.2000000000000002e-08 to=2.8000000000000003e-08
+meas tran bmin min v(b0) from=1.2000000000000002e-08 to=2.8000000000000003e-08
+.endc
+.end

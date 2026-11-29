@@ -1,0 +1,80 @@
+* Bard Guard chain sim v1 f=250MHz
+.include ../models/PTM45nm_HP.sp
+.option nomod
+.param vdd=1.0
+Vdd vdd 0 1.0
+Vctl vctl 0 1.0
+Vca ca_i 0 PULSE(0 1.0 0 2.0000000000000002e-11 2.0000000000000002e-11 1.98e-09 4e-09)
+Vcb cb_i 0 PULSE(0 1.0 0 2.0000000000000002e-11 2.0000000000000002e-11 1.98e-09 4e-09)
+MpBAa BAm ca_i vctl vctl pmos W=3.2u L=45n
+MnBAa BAm ca_i 0 0 nmos W=1.6u L=45n
+MpBAb ca BAm vctl vctl pmos W=3.2u L=45n
+MnBAb ca BAm 0 0 nmos W=1.6u L=45n
+MpBBa BBm cb_i vctl vctl pmos W=3.2u L=45n
+MnBBa BBm cb_i 0 0 nmos W=1.6u L=45n
+MpBBb cb BBm vctl vctl pmos W=3.2u L=45n
+MnBBb cb BBm 0 0 nmos W=1.6u L=45n
+MpA0 a0 ca vdd vdd pmos W=0.8u L=45n
+MnA0 a0 ca 0 0 nmos W=0.4u L=45n
+MpB0 b0 cb vdd vdd pmos W=0.8u L=45n
+MnB0 b0 cb 0 0 nmos W=0.4u L=45n
+CA0 a0 0 1.0000000000000002e-14
+CB0 b0 0 1.0000000000000002e-14
+MpA1 a1 ca vdd vdd pmos W=0.8u L=45n
+MnA1 a1 ca 0 0 nmos W=0.4u L=45n
+MpB1 b1 cb vdd vdd pmos W=0.8u L=45n
+MnB1 b1 cb 0 0 nmos W=0.4u L=45n
+CA1 a1 0 1.0000000000000002e-14
+CB1 b1 0 1.0000000000000002e-14
+MpA2 a2 ca vdd vdd pmos W=0.8u L=45n
+MnA2 a2 ca 0 0 nmos W=0.4u L=45n
+MpB2 b2 cb vdd vdd pmos W=0.8u L=45n
+MnB2 b2 cb 0 0 nmos W=0.4u L=45n
+CA2 a2 0 1.0000000000000002e-14
+CB2 b2 0 1.0000000000000002e-14
+MpA3 a3 ca vdd vdd pmos W=0.8u L=45n
+MnA3 a3 ca 0 0 nmos W=0.4u L=45n
+MpB3 b3 cb vdd vdd pmos W=0.8u L=45n
+MnB3 b3 cb 0 0 nmos W=0.4u L=45n
+CA3 a3 0 1.0000000000000002e-14
+CB3 b3 0 1.0000000000000002e-14
+MpA4 a4 ca vdd vdd pmos W=0.8u L=45n
+MnA4 a4 ca 0 0 nmos W=0.4u L=45n
+MpB4 b4 cb vdd vdd pmos W=0.8u L=45n
+MnB4 b4 cb 0 0 nmos W=0.4u L=45n
+CA4 a4 0 1.0000000000000002e-14
+CB4 b4 0 1.0000000000000002e-14
+MpA5 a5 ca vdd vdd pmos W=0.8u L=45n
+MnA5 a5 ca 0 0 nmos W=0.4u L=45n
+MpB5 b5 cb vdd vdd pmos W=0.8u L=45n
+MnB5 b5 cb 0 0 nmos W=0.4u L=45n
+CA5 a5 0 1.0000000000000002e-14
+CB5 b5 0 1.0000000000000002e-14
+MpA6 a6 ca vdd vdd pmos W=0.8u L=45n
+MnA6 a6 ca 0 0 nmos W=0.4u L=45n
+MpB6 b6 cb vdd vdd pmos W=0.8u L=45n
+MnB6 b6 cb 0 0 nmos W=0.4u L=45n
+CA6 a6 0 1.0000000000000002e-14
+CB6 b6 0 1.0000000000000002e-14
+MpA7 a7 ca vdd vdd pmos W=0.8u L=45n
+MnA7 a7 ca 0 0 nmos W=0.4u L=45n
+MpB7 b7 cb vdd vdd pmos W=0.8u L=45n
+MnB7 b7 cb 0 0 nmos W=0.4u L=45n
+CA7 a7 0 1.0000000000000002e-14
+CB7 b7 0 1.0000000000000002e-14
+.tran 1e-12 2.8000000000000003e-08
+.control
+set noaskquit
+run
+let pv = -v(vdd)*i(vdd)
+meas tran evdd integ pv from=1.2000000000000002e-08 to=2.8000000000000003e-08
+let pc = -v(vctl)*i(vctl)
+meas tran ectl integ pc from=1.2000000000000002e-08 to=2.8000000000000003e-08
+let ex = 0
+print ex
+meas tran amax max v(a0) from=1.2000000000000002e-08 to=2.8000000000000003e-08
+meas tran amin min v(a0) from=1.2000000000000002e-08 to=2.8000000000000003e-08
+meas tran bmax max v(b0) from=1.2000000000000002e-08 to=2.8000000000000003e-08
+meas tran bmin min v(b0) from=1.2000000000000002e-08 to=2.8000000000000003e-08
+.endc
+.end
